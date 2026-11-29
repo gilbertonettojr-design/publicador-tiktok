@@ -1,5 +1,11 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Conexão com o TikTok · Publicador Prof. Gilberto Netto</title><link rel="stylesheet" href="base.css"></head><body><main>
-<h1>Conexão com o TikTok</h1>
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Conexão com o TikTok · Publicador Prof. Gilberto Netto</title><meta name="description" content="Retorno da autorização do TikTok.">
+<link rel="icon" type="image/png" sizes="64x64" href="favicon.png"><link rel="icon" type="image/png" sizes="1024x1024" href="icon.png"><link rel="apple-touch-icon" href="icon.png">
+<meta property="og:title" content="Conexão com o TikTok · Publicador Prof. Gilberto Netto"><meta property="og:description" content="Retorno da autorização do TikTok."><meta property="og:image" content="https://gilbertonettojr-design.github.io/publicador-tiktok/icon.png">
+<link rel="stylesheet" href="base.css"></head><body>
+<header class="top"><div class="wrap bar"><a class="brand" href="index.html"><img src="icon.png" alt="" width="36" height="36"><span>Publicador Prof. Gilberto Netto</span></a>
+<nav><a href="index.html#como-funciona">Como funciona</a><a href="index.html#recursos">Recursos</a><a href="index.html#sobre">Sobre</a><a href="index.html#contato">Contato</a><a href="termos.html">Termos</a><a href="privacidade.html">Privacidade</a></nav></div></header>
+<main><div class="wrap doc"><h1>Conexão com o TikTok</h1>
 <div class="box" id="ok" hidden><p>Autorização recebida. Copie o código abaixo e cole na janela preta do programa no seu computador.</p><p><code id="code"></code></p><button id="copiar" type="button">Copiar código</button></div>
 <div class="box" id="erro" hidden><p>O TikTok não devolveu o código de autorização.</p><p id="msg"></p></div>
 <script>
@@ -8,5 +14,9 @@ if(c&&(q.get("state")||"").indexOf("painel-")===0){location.replace("http://127.
 if(c){document.getElementById("ok").hidden=false;document.getElementById("code").textContent=c;
 document.getElementById("copiar").onclick=function(){navigator.clipboard.writeText(c).then(function(){document.getElementById("copiar").textContent="Copiado"})};}
 else{document.getElementById("erro").hidden=false;document.getElementById("msg").textContent=(q.get("error")||"")+" "+(q.get("error_description")||"");}
-</script>
-</main></body></html>
+</script></div></main>
+<footer class="foot"><div class="wrap"><div class="fbrand"><img src="icon.png" alt="" width="28" height="28"><strong>Publicador Prof. Gilberto Netto</strong></div>
+<p>Ferramenta do Prof. Gilberto Netto para publicar os próprios vídeos educativos no TikTok (@prof.gilbertonetto).</p>
+<p><a href="index.html">Início</a> · <a href="termos.html">Termos de Uso / Terms of Service</a> · <a href="privacidade.html">Política de Privacidade / Privacy Policy</a> · <a href="mailto:gilbertonettojr@gmail.com">gilbertonettojr@gmail.com</a></p>
+<p class="small">Belo Horizonte/MG, Brasil · Não afiliado ao TikTok nem à ByteDance. TikTok é marca de seus respectivos titulares.</p></div></footer>
+</body></html>
