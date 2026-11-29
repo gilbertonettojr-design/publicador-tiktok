@@ -1,0 +1,17 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Ponte local · Publicador Prof. Gilberto Netto</title><meta name="robots" content="noindex"></head><body>
+<p>Ponte entre o painel local do Publicador (127.0.0.1:8765) e o TikTok Studio. Só responde ao tiktok.com.</p>
+<script>
+var PERMITIDA="https://www.tiktok.com";
+addEventListener("message",async function(e){
+  var m=e.data; if(e.origin!==PERMITIDA||!m||m.ponte!==1||!m.id) return;
+  try{
+    var v=await fetch("http://127.0.0.1:8765/video/"+encodeURIComponent(m.id));
+    if(!v.ok) throw new Error("video HTTP "+v.status);
+    var buf=await v.arrayBuffer(), leg="";
+    try{var f=await (await fetch("http://127.0.0.1:8765/api/fila",{headers:{"X-Painel":"1"}})).json();
+        var it=(f.itens||[]).find(function(x){return x.id===m.id}); leg=it?it.legenda:"";}catch(_){}
+    e.source.postMessage({ponte:1,id:m.id,buf:buf,leg:leg},e.origin,[buf]);
+  }catch(err){ e.source.postMessage({ponte:1,id:m.id,erro:String(err)},e.origin); }
+});
+if(parent!==window) parent.postMessage({ponte:1,pronto:true},PERMITIDA);
+</script></body></html>
